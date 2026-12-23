@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>PROJECT PHANTOM | Script Executor</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07090d;--panel:#10141c;--panel2:#0b1018;--line:#202b3b;--muted:#8794a8;--text:#f3f7ff;--blue:#258bff;--blue2:#1262d6;--green:#52d6a1}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#123b70 0,transparent 42%),linear-gradient(145deg,#07090d,#090e17 65%,#07090d);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;min-height:100vh}
+    header{height:76px;border-bottom:1px solid #26364b;display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#080b11dc;position:sticky;top:0;z-index:5;backdrop-filter:blur(18px)}
+    .brand{display:flex;align-items:center;gap:13px;font-size:17px;font-weight:850;letter-spacing:2.2px;text-transform:uppercase}.logo{width:39px;height:39px;border:1px solid #318fff;background:linear-gradient(145deg,#183d68,#0a1728);display:grid;place-items:center;font-weight:900;color:#8cc7ff;clip-path:polygon(50% 0,92% 22%,92% 78%,50% 100%,8% 78%,8% 22%);box-shadow:0 0 24px #147bff35}.brand-name{display:flex;flex-direction:column;gap:2px}.sub{color:#71839c;font-size:9px;font-weight:700;letter-spacing:3px;margin:0}.status{display:flex;align-items:center;gap:9px;color:#a6b5ca;font-size:11px;letter-spacing:1px;text-transform:uppercase}.dot{height:7px;width:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #31d69a}
+    main{max-width:1600px;margin:0 auto;padding:26px 30px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:20px}.panel{background:linear-gradient(155deg,#111722f5,#0c111af5);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 22px 70px #0005}.panel-head{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);background:#ffffff03}.panel-title{font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.tools{display:flex;align-items:center;gap:8px}.select,button{font:inherit;border:1px solid #2b394d;border-radius:7px;background:#121b29;color:var(--text);padding:8px 11px;cursor:pointer}.select{font-size:12px}button{transition:background .16s,border-color .16s,transform .16s}button:hover{border-color:#398fff;background:#172a42}button:active{transform:translateY(1px)}button:focus-visible,.select:focus-visible,textarea:focus-visible{outline:2px solid #4da0ff;outline-offset:2px}.run{background:linear-gradient(135deg,#258bff,#145ac6);border:1px solid #399aff;font-weight:800;padding:9px 17px;box-shadow:0 5px 20px #147bff33}.run:hover{background:linear-gradient(135deg,#409cff,#1b6cda)}.run span{margin-right:6px}.editor-wrap{padding:13px;background:#090e16}.editor{width:100%;min-height:590px;resize:vertical;border:1px solid #202e41;border-radius:8px;background:#070b12;color:#dceaff;padding:19px;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto;caret-color:#55a6ff}.hint{padding:12px 17px;color:#7e8da3;font-size:11px;border-top:1px solid var(--line);background:#ffffff02}.right{display:grid;grid-template-rows:minmax(350px,1fr) 190px;gap:20px;min-height:0}.preview-frame{width:100%;height:100%;min-height:350px;border:0;background:white;display:block}.output{height:100%;min-height:0;display:flex;flex-direction:column}.logs{padding:13px 16px;overflow:auto;flex:1;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c9d5e9}.log{padding:4px 0;border-bottom:1px solid #ffffff0a;overflow-wrap:anywhere;white-space:pre-wrap}.log.error{color:#ff8290}.log.warn{color:#f5c66b}.empty{color:#71809a}.small-btn{font-size:10px;font-weight:700;letter-spacing:.5px;padding:7px 10px}.foot{max-width:1600px;margin:0 auto;padding:0 30px 26px;color:#71809a;font-size:11px;line-height:1.6}.foot strong{color:#a9cfff;font-weight:700}
+    @media(max-width:900px){header{padding:0 18px}main{grid-template-columns:1fr;padding:18px}.editor{min-height:420px}.right{grid-template-rows:420px 190px}.foot{padding:0 18px 22px}}@media(max-width:520px){header{height:66px;padding:0 13px}.brand{font-size:14px;letter-spacing:1.5px}.logo{width:34px;height:34px}.sub,.status{display:none}main{padding:12px;gap:12px}.panel-head{padding:0 11px}.tools{gap:5px}.select,button{padding:7px 8px}.editor{min-height:350px;font-size:12px;padding:13px}.right{grid-template-rows:380px 175px}.foot{padding:0 13px 18px}}
+  </style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">P</div><div class="brand-name">PROJECT PHANTOM<span class="sub">BROWSER SCRIPT ENVIRONMENT</span></div></div><div class="status"><span class="dot"></span> SYSTEM READY</div></header>
+<main>
+  <section class="panel">
+    <div class="panel-head"><div class="panel-title">Code editor</div><div class="tools"><select id="mode" class="select" aria-label="Code type"><option value="js">JavaScript</option><option value="html">HTML</option></select><button id="clear" class="small-btn">Clear</button><button id="run" class="run"><span>▶</span> Run</button></div></div>
+    <div class="editor-wrap"><textarea id="code" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea></div>
+    <div class="hint">Tip: JavaScript runs in the preview window. HTML mode renders a complete HTML document.</div>
+  </section>
+  <section class="right">
+    <div class="panel"><div class="panel-head"><div class="panel-title">Live preview</div><div class="tools"><button id="fullscreen" class="small-btn">Fullscreen</button><button id="reset" class="small-btn">Reset</button></div></div><iframe id="preview" class="preview-frame" title="Code preview" sandbox="allow-scripts"></iframe></div>
+    <div class="panel output"><div class="panel-head"><div class="panel-title">Console output</div><button id="clearLogs" class="small-btn">Clear output</button></div><div id="logs" class="logs"><div class="empty">Your console messages will appear here.</div></div></div>
+  </section>
+</main>
+<div class="foot"><strong>PROJECT PHANTOM</strong> · Scripts execute inside an isolated preview frame. Only run code you trust.</div>
+<script>
+(() => {
+  const code = document.querySelector('#code');
+  const mode = document.querySelector('#mode');
+  const preview = document.querySelector('#preview');
+  const logs = document.querySelector('#logs');
+  const starter = `// Paste your JavaScript here, then press Run.\nconsole.log("Hello from Project Phantom!");\n\nconst heading = document.createElement("h1");\nheading.textContent = "It works!";\nheading.style.cssText = "font: 700 32px system-ui; color: #7c5cff; text-align:center; margin-top:20vh";\ndocument.body.appendChild(heading);`;
+  code.value = starter;
+  function addLog(kind, message) {
+    const empty = logs.querySelector('.empty'); if (empty) empty.remove();
+    const line = document.createElement('div'); line.className = 'log ' + (kind === 'error' ? 'error' : kind === 'warn' ? 'warn' : '');
+    line.textContent = (kind === 'error' ? '✖ ' : kind === 'warn' ? '⚠ ' : '') + message;
+    logs.appendChild(line); logs.scrollTop = logs.scrollHeight;
+  }
+  function clearLogs(){logs.innerHTML='<div class="empty">Your console messages will appear here.</div>';}
+  function run(){
+    clearLogs();
+    if(mode.value === 'html'){preview.srcdoc = code.value; addLog('info','HTML preview refreshed.'); return;}
+    const bootstrap = `<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:system-ui;margin:16px;color:#172033} </style></head><body><script>
+      (()=>{
+        const send=(type,args)=>parent.postMessage({scriptbox:true,type,args},'*');
+        for(const k of ['log','info','warn','error','debug']){const old=console[k].bind(console);console[k]=(...a)=>{old(...a);send(k,a.map(v=>{try{return typeof v==='string'?v:JSON.stringify(v)}catch(e){return String(v)}}).join(' '))}}
+        window.addEventListener('error',e=>send('error',[e.message+' (line '+e.lineno+')']));
+        window.addEventListener('unhandledrejection',e=>send('error',['Unhandled promise rejection: '+String(e.reason)]));
+        const store={};try{Object.defineProperty(window,'localStorage',{value:{getItem:k=>Object.prototype.hasOwnProperty.call(store,k)?store[k]:null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k],clear:()=>Object.keys(store).forEach(k=>delete store[k])}})}catch(e){}
+        window.addEventListener('message',e=>{if(e.data&&e.data.scriptboxRun){try{(0,eval)(e.data.scriptboxRun);send('info',['Script finished running.'])}catch(err){send('error',[err.stack||String(err)])}}});
+        send('info',['JavaScript preview ready.']);
+      })();
+    <\/script></body></html>`;
+    preview.srcdoc = bootstrap;
+    preview.onload = () => preview.contentWindow.postMessage({scriptboxRun:code.value}, '*');
+    addLog('info','Running JavaScript in isolated preview…');
+  }
+  document.querySelector('#run').addEventListener('click',run);
+  document.querySelector('#clear').addEventListener('click',()=>{code.value='';code.focus()});
+  document.querySelector('#clearLogs').addEventListener('click',clearLogs);
+  document.querySelector('#reset').addEventListener('click',()=>{preview.srcdoc='<!doctype html><html><body style="font:14px system-ui;color:#667085;padding:20px">Preview reset.</body></html>';clearLogs();});
+  document.querySelector('#fullscreen').addEventListener('click',()=>{if(preview.requestFullscreen)preview.requestFullscreen()});
+  window.addEventListener('message',e=>{if(e.source!==preview.contentWindow||!e.data||!e.data.scriptbox)return;addLog(e.data.type,e.data.args)});
+  code.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}});
+  preview.srcdoc='<!doctype html><html><body style="font:14px system-ui;color:#667085;padding:20px">Press Run to execute your code.</body></html>';
+})();
+</script>
+</body>
+</html>
